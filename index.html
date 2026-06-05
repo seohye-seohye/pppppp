@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Firebase 온라인 랭킹을 지원하는 2D 네온 장애물 피하기 게임"
+    />
+    <title>Neon Dodge Arena</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-column" aria-label="게임 영역">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Neon Dodge Arena</p>
+            <h1>장애물 피하기</h1>
+          </div>
+          <div class="audio-controls">
+            <button id="pauseButton" class="icon-button" type="button" title="일시정지">⏸</button>
+            <button id="soundButton" class="icon-button" type="button" title="소리 켜기/끄기">🔊</button>
+          </div>
+        </header>
+
+        <div class="hud">
+          <div>
+            <span>점수</span>
+            <strong id="scoreText">0</strong>
+          </div>
+          <div>
+            <span>최고 점수</span>
+            <strong id="bestScoreText">0</strong>
+          </div>
+          <div>
+            <span>난이도</span>
+            <strong id="levelText">1</strong>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="540" height="760" aria-label="2D 게임 캔버스"></canvas>
+
+          <div id="startScreen" class="overlay-panel">
+            <p class="eyebrow">WASD / 방향키</p>
+            <h2>떨어지는 장애물을 피하고 아이템을 모으세요</h2>
+            <label class="nickname-field" for="nicknameInput">
+              <span>닉네임</span>
+              <input id="nicknameInput" maxlength="16" placeholder="Player" autocomplete="nickname" />
+            </label>
+            <button id="startButton" class="primary-button" type="button">게임 시작</button>
+          </div>
+
+          <div id="gameOverScreen" class="overlay-panel hidden">
+            <p class="eyebrow">Game Over</p>
+            <h2 id="finalScoreText">점수 0</h2>
+            <button id="restartButton" class="primary-button" type="button">다시 시작</button>
+          </div>
+
+          <div id="pauseScreen" class="overlay-panel compact hidden">
+            <p class="eyebrow">Paused</p>
+            <h2>일시정지</h2>
+            <button id="resumeButton" class="primary-button" type="button">계속하기</button>
+          </div>
+        </div>
+
+        <p class="control-hint">PC: WASD 또는 방향키 이동 · 모바일: 손가락으로 드래그</p>
+      </section>
+
+      <aside class="ranking-panel" aria-label="온라인 랭킹">
+        <div class="ranking-header">
+          <div>
+            <p class="eyebrow">Firestore</p>
+            <h2>온라인 랭킹 Top 10</h2>
+          </div>
+          <button id="refreshRankingButton" class="ghost-button" type="button">새로고침</button>
+        </div>
+        <ol id="rankingList" class="ranking-list"></ol>
+        <p id="firebaseStatus" class="firebase-status">Firebase 설정을 확인하는 중입니다.</p>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
